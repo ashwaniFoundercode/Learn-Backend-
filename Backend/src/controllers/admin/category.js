@@ -4,8 +4,14 @@ const addCategory = async (req, res) => {
     try {
         const { name, description, is_active } = req.body;
 
-        if (!name || !description || !is_active) {
-            return res.status(400).json({ message: 'All fields are required' });
+        if (!name ) {
+            return res.status(400).json({ message: 'Name fields are required' });
+        }
+        if (!description ) {
+            return res.status(400).json({ message: 'Description fields are required' });
+        }
+        if ( !is_active) {
+            return res.status(400).json({ message: 'Status fields are required' });
         }
 
         const sql = `

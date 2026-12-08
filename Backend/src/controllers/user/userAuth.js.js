@@ -12,10 +12,22 @@ const userRegister = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!email || !password || !name) {
+    if (!name) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required!"
+        message: "Name are required"
+      });
+    }
+    if (!email) {
+      return res.status(400).json({
+        success: false,
+        message: "email are required"
+      });
+    }
+    if (!password) {
+      return res.status(400).json({
+        success: false,
+        message: " password are required"
       });
     }
 
@@ -45,10 +57,17 @@ const userLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (!email) {
       return res.status(400).json({
         success: false,
-        message: "Email and password are required!"
+        message: "email are required"
+      });
+    }
+    
+    if (!password) {
+      return res.status(400).json({
+        success: false,
+        message: " password are required"
       });
     }
 

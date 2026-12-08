@@ -1,10 +1,21 @@
 const agentRegister = (req, res) => {
   const { name, email, password } = req.body;
-
-  if (!name || !email || !password) {
+  if (!name ) {
     return res.status(400).json({
       success: false,
-      message: "Name, email and password are required"
+      message: "Name are required"
+    });
+  }
+  if ( !email ) {
+    return res.status(400).json({
+      success: false,
+      message: "email are required"
+    });
+  }
+  if ( !password) {
+    return res.status(400).json({
+      success: false,
+      message: " password are required"
     });
   }
 
@@ -18,10 +29,17 @@ const agentRegister = (req, res) => {
 const agentLogin = (req, res) => {
   const { email, password } = req.body;
 
-  if (!email || !password) {
+
+  if ( !email ) {
     return res.status(400).json({
       success: false,
-      message: "Email and password are required"
+      message: "email are required"
+    });
+  }
+  if ( !password) {
+    return res.status(400).json({
+      success: false,
+      message: " password are required"
     });
   }
 
